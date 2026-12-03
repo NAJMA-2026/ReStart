@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReStart, together.</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <div id="top-banner" class="top-banner">
+    <span>helping you through tough times</span>
+    <span id="backend-status" class="status-pill">Checking backend...</span>
+  </div>
+
+  <!-- Amber Alert Banner -->
+  <div id="amber-banner" class="amber-banner hidden"></div>
+
+  <!-- LOGIN VIEW -->
+  <section id="login-view" class="login-container">
+    <div class="login-card">
+      <h1 class="brand-title">ReStart, together.</h1>
+      <p class="brand-subtitle">
+        A relief and recovery app designed to prepare, guide, care, and connect communities struck with natural disasters.
+      </p>
+
+      <label for="nric-input" class="field-label">
+        Enter your NRIC / Masukkan No. Kad Pengenalan anda :
+      </label>
+      <input id="nric-input" type="text" placeholder="e.g. 990101-14-5678" />
+
+      <div class="role-actions">
+        <button id="btn-login-civilian" class="btn-primary">Log in as Civilian</button>
+        <button id="btn-login-volunteer" class="btn-secondary">Log in as Volunteer</button>
+      </div>
+      <p id="login-error" class="error-text"></p>
+    </div>
+  </section>
+
+  <!-- MAIN HUB VIEW -->
+  <section id="app-view" class="app-shell hidden">
+    <header class="app-header">
+      <div>
+        <h2 id="dash-title" class="dash-title">ReStart Hub</h2>
+        <small id="gps-badge" class="gps-badge">GPS: Detecting...</small>
+      </div>
+      <div class="header-right">
+        <button id="btn-profile-top" class="icon-btn" title="Profile">
+          👤 <span id="header-nric">NRIC</span>
+        </button>
+        <button id="btn-logout" class="btn-outline-sm">Logout</button>
+      </div>
+    </header>
+
+    <!-- GPS Controls -->
+    <div class="gps-bar card">
+      <button id="btn-refresh-gps" class="btn-sm">Refresh Live GPS</button>
+      <input id="manual-lat" type="number" step="0.0001" placeholder="Lat (e.g. 3.1390)" />
+      <input id="manual-lng" type="number" step="0.0001" placeholder="Lng (e.g. 101.6869)" />
+      <button id="btn-apply-gps" class="btn-sm">Set Manual GPS</button>
+    </div>
+
+    <!-- Notification Strip -->
+    <div id="notify-strip" class="notify-strip hidden"></div>
+
+    <!-- Feature Grid (Civilian vs Volunteer) -->
+    <div id="feature-grid" class="feature-grid"></div>
+
+    <!-- Active Feature Panel -->
+    <div id="feature-panel" class="card feature-panel"></div>
+
+    <!-- Volunteer Incoming Job Card (shown for Volunteer) -->
+    <div id="incoming-job-card" class="job-card hidden">
+      <div class="job-top">
+        <span>Incoming Job</span>
+        <span>zone: 0</span>
+        <strong>00:42</strong>
+      </div>
+      <div class="job-pick">
+        <div><strong>Pick up</strong> <span id="job-pickup-dist">asap (13:16) - 8.2 km</span></div>
+        <div id="job-pickup-addr">Jalan Tun Razak, 50400 Kuala Lumpur</div>
+      </div>
+      <div class="job-dest">
+        <div><strong>destination</strong> <span id="job-dest-dist">18.2 km</span></div>
+        <div id="job-dest-addr">PPS Dewan Komuniti Wangsa Maju, Kuala Lumpur</div>
+      </div>
+      <div class="job-meta">
+        <span>Passenger 👥 1</span>
+        <small>created by Dispatch ReStart 12:57</small>
+      </div>
+      <div class="job-actions">
+        <button id="btn-job-accept" class="btn-accept">Accept</button>
+        <button id="btn-job-decline" class="btn-decline">Decline</button>
+      </div>
+    </div>
+
+    <!-- Horizontal Disaster News Scroll -->
+    <div class="news-section">
+      <h3>Natural Disaster Updates (Local & Worldwide)</h3>
+      <div id="news-scroll" class="news-scroll"></div>
+    </div>
+  </section>
+
+  <!-- TERMS POPUP MODAL -->
+  <div id="terms-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Terms and Conditions</h3>
+      <p>
+        By saving your profile, you agree to share necessary relief information with authorized ReStart responders and follow safety guidance.
+      </p>
+      <div class="modal-actions">
+        <button id="btn-terms-agree" class="btn-primary">Agree & Save Profile</button>
+        <button id="btn-terms-cancel" class="btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STARTAI FLOATING BUTTON & CHAT WINDOW -->
+  <button id="startai-toggle" class="startai-fab" title="StartAI Assistant">
+    🌐🎧 <span>StartAI</span>
+  </button>
+
+  <div id="startai-window" class="startai-window hidden">
+    <div class="startai-header">
+      <strong>StartAI Assistant</strong>
+      <div>
+        <button id="startai-new" class="btn-xs">New Chat</button>
+        <button id="startai-close" class="btn-xs">✕</button>
+      </div>
+    </div>
+    <div id="startai-messages" class="startai-messages"></div>
+    <div id="startai-typing" class="typing-indicator hidden">StartAI is typing...</div>
+    <form id="startai-form" class="startai-form">
+      <input id="startai-input" type="text" placeholder="Ask about ReStart features..." required />
+      <button type="submit" class="btn-primary">Send</button>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

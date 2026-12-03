@@ -25,7 +25,8 @@ public class ReStartServer {
 
     public static void main(String[] args) throws Exception {
         store.init();
-        HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
+        int port = Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
+        HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
 
         server.createContext("/api/login", ReStartServer::handleLogin);
         server.createContext("/api/profile", ReStartServer::handleProfile);
@@ -39,7 +40,7 @@ public class ReStartServer {
         server.createContext("/api/startai", ReStartServer::handleStartAi);
 
         server.setExecutor(null);
-        System.out.println("ReStart Java Backend running at http://localhost:8080");
+        System.out.println("ReStart Java Backend running on port " + port);
         server.start();
     }
 

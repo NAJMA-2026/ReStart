@@ -1,4 +1,4 @@
-const API_BASE = "[https://restart-ocvn.onrender.com/api](https://restart-ocvn.onrender.com/api)";
+const API_BASE = "https://restart-ocvn.onrender.com/api";
 const GPS_CACHE_KEY = "restart_last_gps";
 
 let state = {
